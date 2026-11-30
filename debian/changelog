@@ -1,3 +1,17 @@
+radxa-overlays (0.2.39) noble; urgency=medium
+
+  [ Chongbiao Chen ]
+  * feat: add PMIC RTC wake alarm overlay for Dragon Q6A
+
+  [ Feng Zhang ]
+  * feat(overlays): rename Radxa CM-A7 to CM-A73
+
+  [ Wang Yongsen ]
+  * arm64: dts: allwinner: add A733 SPI1 MCP2515 8 MHz overlay
+  * arm64: dts: allwinner: add A5E SPI1 MCP2515 8 MHz overlay
+
+ -- "Radxa Computer (Shenzhen) Co., Ltd." <dev@radxa.com>  Mon, 30 Nov 2026 03:57:08 +0000
+
 radxa-overlays (0.2.38) noble; urgency=medium
 
   [ carbon ]
