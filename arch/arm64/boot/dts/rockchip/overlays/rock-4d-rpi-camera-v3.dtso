@@ -6,11 +6,11 @@
 
 / {
 	metadata {
-		title ="Enable Raspberry Pi Camera V3";
+		title ="Enable Raspberry Pi Camera V3 on 2-lane CSI (15-pin)";
 		compatible = "radxa,rock-4d";
 		category = "camera";
 		exclusive = "GPIO3_D6", "csi2_dcphy0", "i2c4";
-		description = "Enable Raspberry Pi Camera V3.";
+		description = "Enable Raspberry Pi Camera V3 on 2-lane CSI (15-pin).";
 	};
 };
 
