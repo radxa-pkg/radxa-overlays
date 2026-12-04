@@ -8,11 +8,11 @@
 
 / {
 	metadata {
-		title ="Enable Radxa Camera 13M 214";
+		title ="Enable Radxa Camera 13M 214 on CAM3";
 		compatible = "radxa,cm4-io";
 		category = "camera";
 		exclusive = "GPIO3_C5", "GPIO4_A4", "csi2_dphy3", "i2c5";
-		description = "Enable Radxa Camera 13M 214.";
+		description = "Enable Radxa Camera 13M 214 on CAM3.";
 	};
 };
 
