@@ -10,7 +10,7 @@
 		title = "Enable Radxa Camera 12M 577 on CAM1";
 		compatible = "radxa,cm5-rpi-cm4-io";
 		category = "camera";
-		exclusive = "GPIO1_A0", "csi2_dcphy0", "i2c7";
+		exclusive = "GPIO1_A0", "csi2_dcphy0", "i2c7", "rkisp_unite";
 		description = "Enable Radxa Camera 12M 577 on CAM1.";
 	};
 };
@@ -149,15 +149,32 @@
 };
 
 &isp0_mmu {
-	status = "okay";
+	status = "disabled";
 };
 
 &rkisp0 {
+	status = "disabled";
+};
+
+&isp1_mmu {
+	status = "disabled";
+};
+
+&rkisp1 {
+	status = "disabled";
+};
+
+&rkisp_unite_mmu {
+	status = "okay";
+};
+
+&rkisp_unite {
 	status = "okay";
 };
 
 &rkisp0_vir0 {
 	status = "okay";
+	rockchip,hw = <&rkisp_unite>;
 
 	port {
 		#address-cells = <1>;
