@@ -55,6 +55,7 @@
 
 &csi2_dcphy0 {
 	status = "okay";
+	rockchip,clk-phase = <0>;
 
 	ports {
 		#address-cells = <1>;
