@@ -9,7 +9,8 @@ dtb-$(CONFIG_CLK_RK3572) += \
 	rk3572-spi3-m0-cs1-spidev.dtbo
 
 dtb-$(CONFIG_CPU_RK3572) += \
-	radxa-zero-4w-max98357a-sai0-m0.dtbo
+	radxa-zero-4w-max98357a-sai0-m0.dtbo \
+	radxa-zero-4w-display-8hd.dtbo
 
 dtb-$(CONFIG_CLK_RK3576) += \
 	rk3576-disable-fiq-debugger.dtbo \
