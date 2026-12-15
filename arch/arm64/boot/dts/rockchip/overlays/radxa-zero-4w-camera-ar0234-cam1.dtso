@@ -1,0 +1,178 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+#include <dt-bindings/power/rockchip,rk3572-power-controller.h>
+
+/ {
+	metadata {
+		title = "Enable Radxa Camera 2M AR0234 on CAM1";
+		compatible = "radxa,zero-4w";
+		category = "camera";
+		exclusive = "GPIO3_C7", "csi2_dphy3", "i2c4";
+		description = "Enable Radxa Camera 2M AR0234 on CAM1";
+	};
+};
+
+&{/} {
+	zero_4w_cam1_power: ar0234-cam1-power {
+		compatible = "regulator-fixed";
+		regulator-name = "ar0234_cam1_power";
+		regulator-always-on;
+		enable-active-high;
+		gpio = <&gpio3 RK_PC7 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&zero_4w_cam1_power_pin>;
+	};
+};
+
+&pinctrl {
+	zero-4w-cam1 {
+		zero_4w_cam1_power_pin: zero-4w-cam1-power-pin {
+			rockchip,pins = <3 RK_PC7 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+};
+
+&i2c4 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4m3_xfer_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	ar0234-cam1@10 {
+		compatible = "onnn,ar0234cs";
+		reg = <0x10>;
+		power-supply = <&zero_4w_cam1_power>;
+		power-domains = <&power RK3572_PD_VI>;
+		rockchip,camera-module-index = <1>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "default";
+		rockchip,camera-module-lens-name = "default";
+
+		port {
+			zero_4w_cam1_out: endpoint {
+				remote-endpoint = <&zero_4w_cam1_dphy_in>;
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <450000000>;
+			};
+		};
+	};
+};
+
+&csi2_dphy3 {
+	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			zero_4w_cam1_dphy_in: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&zero_4w_cam1_out>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			zero_4w_cam1_dphy_out: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&zero_4w_cam1_csi_in>;
+			};
+		};
+	};
+};
+
+&mipi2_csi2 {
+	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			zero_4w_cam1_csi_in: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&zero_4w_cam1_dphy_out>;
+			};
+		};
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			zero_4w_cam1_csi_out: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&zero_4w_cam1_cif_in>;
+			};
+		};
+	};
+};
+
+&rkcif {
+	status = "okay";
+};
+
+&rkcif_mmu {
+	status = "okay";
+};
+
+&rkcif_mipi_lvds2 {
+	status = "okay";
+	port {
+		zero_4w_cam1_cif_in: endpoint {
+			remote-endpoint = <&zero_4w_cam1_csi_out>;
+		};
+	};
+};
+
+&rkcif_mipi_lvds2_sditf {
+	status = "okay";
+	port {
+		zero_4w_cam1_sditf: endpoint {
+			remote-endpoint = <&zero_4w_cam1_isp_in>;
+		};
+	};
+};
+
+&rkisp {
+	status = "okay";
+};
+
+&rkisp_mmu {
+	status = "okay";
+};
+
+&rkisp_vir1 {
+	status = "okay";
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		zero_4w_cam1_isp_in: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&zero_4w_cam1_sditf>;
+		};
+	};
+};
+
+&rkisp_vir1_sditf {
+	status = "okay";
+};
+
+&rkvpss {
+	status = "okay";
+};
+
+&rkvpss_mmu {
+	status = "okay";
+};
+
+&rkvpss_vir1 {
+	status = "okay";
+};
