@@ -1,0 +1,115 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+/ {
+	metadata {
+		title = "Enable Radxa Display 8HD";
+		compatible = "radxa,zero-4w";
+		category = "display";
+		exclusive = "GPIO0_C3", "GPIO0_C5", "GPIO0_D1", "dsi", "i2c2", "pwm1_6ch_5";
+		description = "Enable Radxa Display 8HD.";
+	};
+};
+
+&{/} {
+	zero_4w_dsi_backlight: dsi-backlight {
+		compatible = "pwm-backlight";
+		pwms = <&pwm1_6ch_5 0 25000 0>;
+		power-supply = <&vcc5v0_sys_s5>;
+		brightness-levels = <0 255>;
+		num-interpolated-steps = <255>;
+		default-brightness-level = <200>;
+	};
+};
+
+&dsi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	rockchip,lane-rate = <480>;
+	status = "okay";
+
+	panel@0 {
+		compatible = "radxa,display-8hd-ad002", "jadard,jd9365da-h3";
+		reg = <0>;
+		backlight = <&zero_4w_dsi_backlight>;
+		reset-gpios = <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&vcc_3v3_s3>;
+		vccio-supply = <&vcc_1v8>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&zero_4w_dsi_lcd_reset>;
+
+		port {
+			zero_4w_panel_in_dsi: endpoint {
+				remote-endpoint = <&zero_4w_dsi_out_panel>;
+			};
+		};
+	};
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@1 {
+			reg = <1>;
+			zero_4w_dsi_out_panel: endpoint {
+				remote-endpoint = <&zero_4w_panel_in_dsi>;
+			};
+		};
+	};
+};
+
+&dsi_in_vp1 {
+	status = "okay";
+};
+
+&mipitx_dphy {
+	status = "okay";
+};
+
+&route_dsi {
+	connect = <&vp1_out_dsi>;
+	status = "okay";
+};
+
+&pwm1_6ch_5 {
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm1m0_ch5_pins>;
+	status = "okay";
+};
+
+&i2c2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2m0_xfer_pins>;
+	status = "okay";
+
+	touchscreen@14 {
+		compatible = "goodix,gt9xx";
+		reg = <0x14>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&zero_4w_gt9xx_pins>;
+		touch-gpio = <&gpio0 RK_PC5 IRQ_TYPE_LEVEL_HIGH>;
+		reset-gpio = <&gpio0 RK_PC3 GPIO_ACTIVE_HIGH>;
+		max-x = <800>;
+		max-y = <1280>;
+		tp-size = <9112>;
+		tp-supply = <&vcc_3v3_s3>;
+	};
+};
+
+&pinctrl {
+	zero-4w-dsi {
+		zero_4w_dsi_lcd_reset: zero-4w-dsi-lcd-reset {
+			rockchip,pins = <0 RK_PD1 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+
+		zero_4w_gt9xx_pins: zero-4w-gt9xx-pins {
+			rockchip,pins = <0 RK_PC3 RK_FUNC_GPIO &pcfg_pull_up>,
+					<0 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
