@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0
 
+dtb-$(CONFIG_CLK_RK3572) += \
+	rk3572-i2c3-m0.dtbo \
+	rk3572-i2c4-m1.dtbo
+
 dtb-$(CONFIG_CLK_RK3576) += \
 	rk3576-disable-fiq-debugger.dtbo \
 	rk3576-dwc3-host.dtbo \

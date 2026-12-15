@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Enable I2C4-M1";
+		compatible = "radxa,zero-4w";
+		category = "misc";
+		exclusive = "GPIO2_B2", "GPIO2_B4", "i2c4";
+		description = "Enable I2C4-M1.
+pin27 for SDA.
+pin28 for SCL.";
+	};
+};
+
+&i2c4 {
+	clock-frequency = <100000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4m1_xfer_pins>;
+	status = "okay";
+};
