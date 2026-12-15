@@ -1,0 +1,19 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Enable PWM2-CH5-M2";
+		compatible = "radxa,zero-4w";
+		category = "misc";
+		exclusive = "GPIO2_C5", "pwm2_8ch_5";
+		description = "Enable PWM2-CH5-M2.
+pin16 for PWM output.";
+	};
+};
+
+&pwm2_8ch_5 {
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm2m2_ch5_pins>;
+	status = "okay";
+};
