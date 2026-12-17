@@ -1,0 +1,51 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Enable MAX98357A on SAI0-M0";
+		compatible = "radxa,zero-4w";
+		category = "audio";
+		exclusive = "GPIO2_D0", "GPIO2_D1", "GPIO2_D2", "GPIO2_D3", "sai0";
+		description = "Enable MAX98357A on SAI0-M0.
+pin12 for BCLK.
+pin35 for LRC.
+pin38 for SDI0(optional).
+pin40 for DIN.";
+	};
+};
+
+&{/} {
+	zero_4w_max98357a: max98357a {
+		compatible = "maxim,max98357a";
+		#sound-dai-cells = <0>;
+	};
+
+	sound-max98357a {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "MAX98357A";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,mclk-fs = <256>;
+		simple-audio-card,bitclock-master = <&zero_4w_max98357a_cpu>;
+		simple-audio-card,frame-master = <&zero_4w_max98357a_cpu>;
+
+		zero_4w_max98357a_cpu: simple-audio-card,cpu {
+			sound-dai = <&sai0>;
+			dai-tdm-slot-num = <2>;
+			dai-tdm-slot-width = <32>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&zero_4w_max98357a>;
+		};
+	};
+};
+
+&sai0 {
+	rockchip,tdm-tx-lanes = <1>;
+	rockchip,tdm-rx-lanes = <1>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sai0m0_sclk_pins &sai0m0_lrck_pins
+		     &sai0m0_sdi0_pins &sai0m0_sdo0_pins>;
+	status = "okay";
+};

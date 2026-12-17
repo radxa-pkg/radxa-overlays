@@ -1,0 +1,30 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Enable spidev on SPI3-M0 over CS0";
+		compatible = "radxa,zero-4w";
+		category = "misc";
+		exclusive = "GPIO2_D4", "GPIO2_D5", "GPIO2_D6", "GPIO2_D7", "spi3";
+		description = "Enable spidev on SPI3-M0 over CS0.
+pin19 for MOSI.
+pin21 for MISO.
+pin23 for CLK.
+pin24 for CS0.";
+	};
+};
+
+&spi3 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m0_pins &spi3m0_csn0_pins>;
+	status = "okay";
+
+	spidev@0 {
+		compatible = "rockchip,spidev";
+		reg = <0>;
+		spi-max-frequency = <50000000>;
+	};
+};
