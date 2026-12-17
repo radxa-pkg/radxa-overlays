@@ -1,0 +1,17 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Set USB 2.0 Type-C port to Device mode";
+		compatible = "radxa,zero-4w";
+		category = "misc";
+		exclusive = "usb_drd0_dwc3-dr_mode";
+		description = "Set USB 2.0 Type-C port to Device mode";
+	};
+};
+
+&usb_drd0_dwc3 {
+	dr_mode = "peripheral";
+	status = "okay";
+};

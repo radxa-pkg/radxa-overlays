@@ -9,6 +9,8 @@ dtb-$(CONFIG_CLK_RK3572) += \
 	rk3572-spi3-m0-cs1-spidev.dtbo
 
 dtb-$(CONFIG_CPU_RK3572) += \
+	radxa-zero-4w-dwc3-0-host.dtbo \
+	radxa-zero-4w-dwc3-0-peripheral.dtbo \
 	radxa-zero-4w-max98357a-sai0-m0.dtbo \
 	radxa-zero-4w-display-8hd.dtbo \
 	radxa-zero-4w-camera-ar0234-cam0.dtbo \
