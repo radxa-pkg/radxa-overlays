@@ -619,7 +619,9 @@ Priority: optional
 Depends: radxa-system-config,
          radxa-system-config-kernel-cmdline-ttyfiq0,
          radxa-system-config-aic8800-sdio-dkms,
+         rsetup-config-thermal-governor-step-wise,
          ${misc:Depends},
+Recommends: task-rk3572,
 Description: Metapackages for Radxa RK3572 image
  This package provides prebuilt packages from Rockchip that
  provides a more optimized user experience.
