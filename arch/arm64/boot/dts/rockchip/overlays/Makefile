@@ -30,7 +30,6 @@ ifeq ($(shell [ $(VERSION) -gt 6 ] || ( [ $(VERSION) -eq 6 ] && [ $(PATCHLEVEL) 
 else
 
 -include $(src)/Makefile.dts
--include $(src)/Makefile.rk3588-can
 
 endif
 
