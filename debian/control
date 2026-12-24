@@ -416,10 +416,7 @@ Architecture: all
 Priority: optional
 Depends: radxa-system-config,
          radxa-system-config-kernel-cmdline-ttyfiq0,
-         rtw89-dkms,
-         rtl8852bu-dkms,
          radxa-system-config-aic8800-usb-dkms,
-         radxa-system-config-rtk-btusb-dkms,
          ${misc:Depends},
 Recommends: task-rk3588,
 Description: Metapackages for ROCK 5D
