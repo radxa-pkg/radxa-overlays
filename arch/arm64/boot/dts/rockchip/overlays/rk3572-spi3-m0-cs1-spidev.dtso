@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable spidev on SPI3-M0 over CS1";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "misc";
 		exclusive = "GPIO2_C6", "GPIO2_D4", "GPIO2_D5", "GPIO2_D6", "spi3";
 		description = "Enable spidev on SPI3-M0 over CS1.
