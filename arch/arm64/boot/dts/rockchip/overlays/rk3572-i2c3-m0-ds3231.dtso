@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	metadata {
+		title = "Enable DS3231 RTC on I2C3-M0";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
+		category = "misc";
+		exclusive = "GPIO2_C2", "GPIO2_C3", "i2c3";
+		description = "Enable DS3231 RTC on I2C3-M0.
+pin3 for SDA.
+pin5 for SCL.";
+	};
+};
+
+&i2c3 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clock-frequency = <100000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3m0_xfer_pins>;
+	status = "okay";
+
+	rtc@68 {
+		compatible = "maxim,ds3231";
+		reg = <0x68>;
+		#clock-cells = <1>;
+	};
+};

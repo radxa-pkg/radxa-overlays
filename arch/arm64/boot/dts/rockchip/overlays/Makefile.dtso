@@ -2,6 +2,7 @@
 
 dtb-$(CONFIG_CLK_RK3572) += \
 	rk3572-i2c3-m0.dtbo \
+	rk3572-i2c3-m0-ds3231.dtbo \
 	rk3572-i2c4-m1.dtbo \
 	rk3572-pwm2-ch4-m2.dtbo \
 	rk3572-pwm2-ch5-m2.dtbo \
