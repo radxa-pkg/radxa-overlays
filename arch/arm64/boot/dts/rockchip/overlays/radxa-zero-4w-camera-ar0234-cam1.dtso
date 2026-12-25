@@ -8,7 +8,7 @@
 / {
 	metadata {
 		title = "Enable Radxa Camera 2M AR0234 on CAM1";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "camera";
 		exclusive = "GPIO3_C7", "csi2_dphy3", "i2c4";
 		description = "Enable Radxa Camera 2M AR0234 on CAM1";
