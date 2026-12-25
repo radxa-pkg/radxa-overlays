@@ -8,7 +8,7 @@
 / {
 	metadata {
 		title = "Enable Radxa Display 8HD";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "display";
 		exclusive = "GPIO0_C3", "GPIO0_C5", "GPIO0_D1", "dsi", "i2c2", "pwm1_6ch_5";
 		description = "Enable Radxa Display 8HD.";
