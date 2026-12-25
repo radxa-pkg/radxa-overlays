@@ -1,3 +1,27 @@
+radxa-overlays (0.2.40) noble; urgency=medium
+
+  [ Peng Liu ]
+  * fix: clarify CM4 IO camera connector metadata
+  * fix: clarify ROCK 4D CSI connector metadata
+  * fix: correct RK3576 DWC3 overlay compatibility
+  * feat: support 4-lane IMX577 at 60 fps
+  * feat: enable IMX577 clock phase on CM5
+
+  [ William Norman ]
+  * fix: fix the usb peripherl nodes for sc8280xp
+
+  [ Xinming Chen ]
+  * feat: add I2C overlays for RK3572
+  * feat: add PWM overlays for RK3572
+  * feat: add SPI3 spidev overlays for RK3572
+  * feat: add MAX98357A overlay for Radxa Zero 4W
+  * feat: add Radxa Display 8HD overlay for Radxa Zero 4W
+  * feat: add AR0234 camera overlays for Radxa Zero 4W
+  * feat: add USB 2.0 role selection overlays for Radxa ZERO 4W
+  * feat: add RK3572 Trixie release targets
+
+ -- "Radxa Computer (Shenzhen) Co., Ltd." <dev@radxa.com>  Fri, 25 Dec 2026 09:30:49 +0000
+
 radxa-overlays (0.2.39) noble; urgency=medium
 
   [ Chongbiao Chen ]
