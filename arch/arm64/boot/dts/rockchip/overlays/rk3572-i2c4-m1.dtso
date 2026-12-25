@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable I2C4-M1";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "misc";
 		exclusive = "GPIO2_B2", "GPIO2_B4", "i2c4";
 		description = "Enable I2C4-M1.
