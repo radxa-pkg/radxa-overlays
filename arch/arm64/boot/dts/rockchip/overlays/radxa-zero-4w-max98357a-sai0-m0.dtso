@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable MAX98357A on SAI0-M0";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "audio";
 		exclusive = "GPIO2_D0", "GPIO2_D1", "GPIO2_D2", "GPIO2_D3", "sai0";
 		description = "Enable MAX98357A on SAI0-M0.
