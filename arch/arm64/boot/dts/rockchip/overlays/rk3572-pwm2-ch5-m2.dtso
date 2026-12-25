@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable PWM2-CH5-M2";
-		compatible = "radxa,zero-4w";
+		compatible = "radxa,zero-4w", "radxa,zero-4y";
 		category = "misc";
 		exclusive = "GPIO2_C5", "pwm2_8ch_5";
 		description = "Enable PWM2-CH5-M2.
