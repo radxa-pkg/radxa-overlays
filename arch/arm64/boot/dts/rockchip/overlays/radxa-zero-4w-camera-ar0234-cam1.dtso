@@ -16,20 +16,20 @@
 };
 
 &{/} {
-	zero_4w_cam1_power: ar0234-cam1-power {
+	cam1_power: ar0234-cam1-power {
 		compatible = "regulator-fixed";
 		regulator-name = "ar0234_cam1_power";
 		regulator-always-on;
 		enable-active-high;
 		gpio = <&gpio3 RK_PC7 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&zero_4w_cam1_power_pin>;
+		pinctrl-0 = <&cam1_power_pin>;
 	};
 };
 
 &pinctrl {
-	zero-4w-cam1 {
-		zero_4w_cam1_power_pin: zero-4w-cam1-power-pin {
+	cam1 {
+		cam1_power_pin: cam1-power-pin {
 			rockchip,pins = <3 RK_PC7 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
@@ -45,7 +45,7 @@
 	ar0234-cam1@10 {
 		compatible = "onnn,ar0234cs";
 		reg = <0x10>;
-		power-supply = <&zero_4w_cam1_power>;
+		power-supply = <&cam1_power>;
 		power-domains = <&power RK3572_PD_VI>;
 		rockchip,camera-module-index = <1>;
 		rockchip,camera-module-facing = "back";
@@ -53,8 +53,8 @@
 		rockchip,camera-module-lens-name = "default";
 
 		port {
-			zero_4w_cam1_out: endpoint {
-				remote-endpoint = <&zero_4w_cam1_dphy_in>;
+			cam1_out: endpoint {
+				remote-endpoint = <&cam1_dphy_in>;
 				data-lanes = <1 2 3 4>;
 				link-frequencies = /bits/ 64 <450000000>;
 			};
@@ -71,9 +71,9 @@
 			reg = <0>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			zero_4w_cam1_dphy_in: endpoint@1 {
+			cam1_dphy_in: endpoint@1 {
 				reg = <1>;
-				remote-endpoint = <&zero_4w_cam1_out>;
+				remote-endpoint = <&cam1_out>;
 				data-lanes = <1 2 3 4>;
 			};
 		};
@@ -81,9 +81,9 @@
 			reg = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			zero_4w_cam1_dphy_out: endpoint@0 {
+			cam1_dphy_out: endpoint@0 {
 				reg = <0>;
-				remote-endpoint = <&zero_4w_cam1_csi_in>;
+				remote-endpoint = <&cam1_csi_in>;
 			};
 		};
 	};
@@ -98,18 +98,18 @@
 			reg = <0>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			zero_4w_cam1_csi_in: endpoint@1 {
+			cam1_csi_in: endpoint@1 {
 				reg = <1>;
-				remote-endpoint = <&zero_4w_cam1_dphy_out>;
+				remote-endpoint = <&cam1_dphy_out>;
 			};
 		};
 		port@1 {
 			reg = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			zero_4w_cam1_csi_out: endpoint@0 {
+			cam1_csi_out: endpoint@0 {
 				reg = <0>;
-				remote-endpoint = <&zero_4w_cam1_cif_in>;
+				remote-endpoint = <&cam1_cif_in>;
 			};
 		};
 	};
@@ -126,8 +126,8 @@
 &rkcif_mipi_lvds2 {
 	status = "okay";
 	port {
-		zero_4w_cam1_cif_in: endpoint {
-			remote-endpoint = <&zero_4w_cam1_csi_out>;
+		cam1_cif_in: endpoint {
+			remote-endpoint = <&cam1_csi_out>;
 		};
 	};
 };
@@ -135,8 +135,8 @@
 &rkcif_mipi_lvds2_sditf {
 	status = "okay";
 	port {
-		zero_4w_cam1_sditf: endpoint {
-			remote-endpoint = <&zero_4w_cam1_isp_in>;
+		cam1_sditf: endpoint {
+			remote-endpoint = <&cam1_isp_in>;
 		};
 	};
 };
@@ -154,9 +154,9 @@
 	port {
 		#address-cells = <1>;
 		#size-cells = <0>;
-		zero_4w_cam1_isp_in: endpoint@0 {
+		cam1_isp_in: endpoint@0 {
 			reg = <0>;
-			remote-endpoint = <&zero_4w_cam1_sditf>;
+			remote-endpoint = <&cam1_sditf>;
 		};
 	};
 };
