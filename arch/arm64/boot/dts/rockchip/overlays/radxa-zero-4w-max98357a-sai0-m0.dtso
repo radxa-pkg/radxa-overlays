@@ -16,7 +16,7 @@ pin40 for DIN.";
 };
 
 &{/} {
-	zero_4w_max98357a: max98357a {
+	max98357a: max98357a {
 		compatible = "maxim,max98357a";
 		#sound-dai-cells = <0>;
 	};
@@ -26,17 +26,17 @@ pin40 for DIN.";
 		simple-audio-card,name = "MAX98357A";
 		simple-audio-card,format = "i2s";
 		simple-audio-card,mclk-fs = <256>;
-		simple-audio-card,bitclock-master = <&zero_4w_max98357a_cpu>;
-		simple-audio-card,frame-master = <&zero_4w_max98357a_cpu>;
+		simple-audio-card,bitclock-master = <&max98357a_cpu>;
+		simple-audio-card,frame-master = <&max98357a_cpu>;
 
-		zero_4w_max98357a_cpu: simple-audio-card,cpu {
+		max98357a_cpu: simple-audio-card,cpu {
 			sound-dai = <&sai0>;
 			dai-tdm-slot-num = <2>;
 			dai-tdm-slot-width = <32>;
 		};
 
 		simple-audio-card,codec {
-			sound-dai = <&zero_4w_max98357a>;
+			sound-dai = <&max98357a>;
 		};
 	};
 };
